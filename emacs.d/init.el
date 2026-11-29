@@ -769,7 +769,28 @@ wonky desyncs."
 (use-package consult-ghostel
   :after (consult ghostel)
   :demand t
-  :config (consult-ghostel-mode))
+  :config
+  (defvar pd/consult-ghostel-source-host
+    `( :name     "Host"
+       :narrow   (?h . "Host")
+       :hidden   t
+       :category ghostel-host
+       :items    ,(lambda () (cons "localhost" (pd/ssh-hosts)))
+       :action   ,#'pd/ghostel-on-host))
+
+  (defvar pd/consult-ghostel-source-project
+    `( :name     "Project"
+       :narrow   (?p . "Project")
+       :hidden   t
+       :category file
+       :items    ,#'project-known-project-roots
+       :action   ,#'pd/ghostel-in-project))
+
+  (setopt consult-ghostel-sources
+          (append consult-ghostel-sources
+                  '(pd/consult-ghostel-source-host
+                    pd/consult-ghostel-source-project)))
+  (consult-ghostel-mode))
 
 ;; junkdrawer
 (defun pd/find-init.el ()
