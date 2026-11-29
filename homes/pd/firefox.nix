@@ -1,12 +1,9 @@
 { lib, pd, ... }:
 let
-  homeHosts = lib.map (h: "${h}.home") (
-    [
-      "wrt"
-      "rpt"
-    ]
-    ++ pd.net.hosts.htpc.cnames
-  );
+  homeHosts = [
+    "wrt.home"
+    "rpt.home"
+  ];
 
   amo =
     slug: extra:
