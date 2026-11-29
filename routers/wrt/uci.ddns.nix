@@ -53,7 +53,7 @@ let
       param_opt = id;
 
       # DO API key scopes: domain:{read, update}
-      password._secret = "do_api_key";
+      password._secret = "dyndns_do_api_key";
 
       use_ipv6 = ipv == 6;
       ip_source = if script != null then "script" else "network";

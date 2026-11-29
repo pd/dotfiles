@@ -12,7 +12,6 @@ uci.mkRouter "rpt" ./secrets.json.age {
     "rpcd"
     "ttyd"
     "ubootenv"
-    "uhttpd"
   ];
 
   uci.settings = {

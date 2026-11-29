@@ -77,11 +77,17 @@ with lib;
   mkRouter =
     hostname: secrets: custom:
     { pkgs, ... }:
+    let
+      host = pd.net.hosts.${hostname};
+      acmeCert = "/etc/ssl/acme/*.home.krh.me";
+    in
     dmerge.merge {
       deploy = {
         host = "${hostname}.home";
         sshConfig.Port = 1222;
         sshConfig.HostKeyAlias = hostname;
+        sshConfig.ServerAliveInterval = 5;
+        sshConfig.ServerAliveCountMax = 3;
       };
 
       secretsCommand = pkgs.writeShellScript "${hostname}-secrets" ''
@@ -91,6 +97,43 @@ with lib;
       etc."dropbear/authorized_keys".text = concatStringsSep "\n" authorized-keys;
 
       uci.settings = {
+        acme = {
+          acme.main.account_email = "letsencrypt@krh.me";
+          cert.home = {
+            domains = [ "*.home.krh.me" ];
+            validation_method = "dns";
+            dns = "dns_dgon";
+            credentials = [ { _secret = "acme_do_api_key"; } ];
+          };
+        };
+
+        uhttpd.uhttpd.main = {
+          listen_http = [ "${host.lan.ipv4}:80" ];
+          listen_https = [
+            "${host.lan.ipv4}:443"
+            "[${host.lan.ipv6}]:443"
+          ];
+
+          # written by acme, then linked here via hotplug. see below
+          cert = "/etc/uhttpd.crt";
+          key = "/etc/uhttpd.key";
+
+          # handle redirects ourselves
+          redirect_https = false;
+          interpreter = [ ".redirect=/bin/sh" ];
+          index_page = [ "index.redirect" ];
+
+          home = "/www";
+          cgi_prefix = "/cgi-bin";
+          lua_prefix = [
+            "/cgi-bin/luci=/usr/lib/lua/luci/sgi/uhttpd.lua"
+          ];
+          ubus_prefix = "/ubus";
+
+          rfc1918_filter = true;
+          no_dirlists = true;
+        };
+
         dropbear.dropbear = [
           {
             DirectInterface = "lan";
@@ -196,11 +239,33 @@ with lib;
         ];
       };
 
+      packages = [
+        "acme-acmesh"
+        "acme-acmesh-dnsapi"
+      ];
+
+      etc."sysupgrade.conf".text = ''
+        ## This file contains files and directories that should
+        ## be preserved during an upgrade.
+        /etc/apk/world.dewclaw
+        /www/index.redirect
+      '';
+
+      # overwrite any self-signed cert uhttpd generated
+      etc."hotplug.d/acme/50-uhttpd".text = ''
+        case "$ACTION" in
+        issued | renewed)
+          ln -sf '${acmeCert}.fullchain.crt' /etc/uhttpd.crt
+          ln -sf '${acmeCert}.key' /etc/uhttpd.key
+          /etc/init.d/uhttpd reload
+          ;;
+        esac
+      '';
+
       # TODO: Should not really be reaching into deploySteps at all,
       # it's explicitly marked internal. still doing it.
 
-      # Install just enough for a decent zsh env that works via
-      # tramp + ghostty
+      # Install just enough for a decent zsh env that works via tramp + ghostty
       deploySteps.zsh = {
         priority = 100;
         copy = "";
@@ -256,10 +321,33 @@ with lib;
           '';
         };
 
-      deploySteps.packages = {
-        copy = mkForce "";
-        apply = mkForce "";
-      };
+      # uhttpd doesn't expose much control over redirects. this absurdity
+      # ensures that requests to the IPv4/v6 addresses still respond over
+      # HTTP, just in case, but everything else 308s to the HTTPS host
+      deploySteps.uhttpdIndex =
+        let
+          canonical = "${hostname}.home.krh.me";
+          index = pkgs.writeText "index.redirect" ''
+            case "$HTTPS:$HTTP_HOST" in
+            on:${canonical} | on:${canonical}:443 | *:${host.lan.ipv4} | *:${host.lan.ipv4}:* | *:\[${host.lan.ipv6}\]*)
+              printf 'Status: 302 Found\r\nLocation: /cgi-bin/luci/\r\n\r\n'
+              ;;
+            *)
+              printf 'Status: 308 Permanent Redirect\r\nLocation: https://${canonical}/cgi-bin/luci/\r\n\r\n'
+              ;;
+            esac
+          '';
+        in
+        {
+          priority = 95;
+          copy = ''
+            scp ${index} device:/tmp/index.redirect
+          '';
+          apply = ''
+            mv /tmp/index.redirect /www/index.redirect
+            chmod 0644 /www/index.redirect
+          '';
+        };
 
     } custom;
 }
