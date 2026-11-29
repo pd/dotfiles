@@ -100,7 +100,7 @@ in
       no-resolv = true;
       local = [
         "/home/"
-        "/home.krh.me/"
+        "/*.home.krh.me/" # only subdomains; home.krh.me itself is a valid public hostname
         "/wg/"
       ];
 
