@@ -754,7 +754,7 @@ wonky desyncs."
   (ghostel-module-auto-install nil)
   (ghostel-ssh-install-terminfo nil)
   (ghostel-tramp-shells
-   '(("ssh" login-shell "/bin/zsh")
+   '(("ssh" login-shell "zsh")
      ("docker" "/bin/sh")))
   (ghostel-tramp-shell-integration nil)
 
