@@ -30,7 +30,6 @@
 #   tv:         .101
 #   hthub:      .102
 #   do:         .110
-#   hera:       .120
 #
 { lib }:
 with lib;
@@ -300,12 +299,6 @@ rec {
       ssh.hostname = "donix.krh.me";
       wg.publicKey = "WZgf+DC6SBQeatqOgpC2j6tvIu5VxKi/WgdbIU/m7wg=";
       cnames = [ "gatus" ];
-    };
-
-    hera = {
-      id = 120;
-      macs.eth = "00:11:32:41:42:23";
-      ssh = false;
     };
   };
 }
