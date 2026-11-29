@@ -6,13 +6,13 @@ in
   services.prometheus.alertmanagers = [
     {
       scheme = "http";
-      static_configs = [ { targets = [ "alerts.home" ]; } ];
+      static_configs = [ { targets = [ "alerts.home.krh.me" ]; } ];
     }
   ];
 
   services.prometheus.alertmanager = {
     enable = true;
-    webExternalUrl = "http://alerts.home";
+    webExternalUrl = "https://alerts.home.krh.me";
 
     configuration = {
       receivers = [

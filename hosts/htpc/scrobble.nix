@@ -28,7 +28,7 @@ in
     after = [ "network.target" ];
     environment = {
       ADDR = ":9776";
-      JELLYFIN_URL = "http://jellyfin.home";
+      JELLYFIN_URL = "https://jellyfin.home.krh.me";
     };
     serviceConfig = {
       Type = "exec";

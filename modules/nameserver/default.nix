@@ -15,6 +15,7 @@ let
 
   hosts =
     (lib.mapAttrsToList (dnsInfo "home" "lan") pd.net.lan.hosts)
+    ++ (lib.mapAttrsToList (dnsInfo "home.krh.me" "lan") pd.net.lan.hosts)
     ++ (lib.mapAttrsToList (dnsInfo "wg" "wg") pd.net.wg.hosts);
 
   host-record =
@@ -99,6 +100,7 @@ in
       no-resolv = true;
       local = [
         "/home/"
+        "/home.krh.me/"
         "/wg/"
       ];
 

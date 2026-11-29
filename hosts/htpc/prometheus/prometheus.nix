@@ -7,7 +7,7 @@
   services.prometheus = {
     enable = true;
     enableReload = true;
-    webExternalUrl = "http://prom.home";
+    webExternalUrl = "https://prom.home.krh.me";
     port = 9999;
 
     extraFlags = [

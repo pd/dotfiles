@@ -35,6 +35,7 @@ in
 ])
 // (forHost "htpc" [
   "alertmanager-ntfy"
+  "caddy.env"
   "filebot-license"
   "filebotd.env"
   "gatus-heartbeat.env"

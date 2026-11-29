@@ -72,6 +72,10 @@ in
         type = types.attrsOf (types.either types.str full);
         default = { };
       };
+
+    acmeDNS = {
+      enable = mkEnableOption "use ACME DNS-01 challenge";
+    };
   };
 
   config = mkIf cfg.enable {
@@ -153,12 +157,22 @@ in
         // reverseProxies;
       in
       {
+        package =
+          if cfg.acmeDNS.enable then
+            cfg.package.withPlugins {
+              plugins = [ "github.com/caddy-dns/digitalocean@v0.0.0-20250606074528-04bde2867106" ];
+              hash = "sha256-89ql1c2XYEdn6eYscmEVy1epSfQw4MCO6Mr6YdHthTc=";
+            }
+          else
+            cfg.package;
+
         enable = true;
-        inherit (cfg) package;
         email = "letsencrypt@krh.me";
+        environmentFile = if cfg.acmeDNS.enable then config.age.secrets."caddy.env".path else null;
 
         globalConfig = ''
           metrics { per_host }
+          ${if cfg.acmeDNS.enable then "acme_dns digitalocean {env.DO_AUTH_TOKEN}" else ""}
         '';
 
         virtualHosts = vhosts;

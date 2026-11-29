@@ -160,7 +160,7 @@ in
       ExecStart = "${pkgs.prometheus-qbittorrent-exporter}/bin/qbit-exp -e";
     };
     environment = {
-      QBITTORRENT_BASE_URL = "http://torrent.home";
+      QBITTORRENT_BASE_URL = "https://torrent.home.krh.me";
       QBITTORRENT_USERNAME = "admin";
       ENABLE_INCREASED_CARDINALITY = "true";
     };

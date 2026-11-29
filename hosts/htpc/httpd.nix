@@ -2,8 +2,11 @@
 {
   imports = [ ../../modules/httpd ];
 
+  age.secrets."caddy.env" = { };
   httpd = {
     enable = true;
+    acmeDNS.enable = true;
+
     reverseProxies =
       let
         ports = lib.mapAttrs (_: toString) {
@@ -25,27 +28,45 @@
           sonarr = config.services.sonarr.settings.server.port;
           synologyDSM = 5000;
         };
+
+        # sprinkle 308s on the bare names, foo.home -> foo.home.krh.me
+        withRedirects = lib.concatMapAttrs (
+          name: upstream:
+          if lib.hasInfix "." name then
+            { ${name} = upstream; }
+          else
+            {
+              "${name}.home.krh.me" = upstream;
+              "${name}.home:80".extraConfig = "redir https://${name}.home.krh.me{uri} 308";
+            }
+        );
       in
       with ports;
-      {
-        "alerts.home:80" = "localhost:${alertmanager}";
-        "grafana.home:80" = "localhost:${grafana}";
-        "img.home:80" = "localhost:${immich}";
-        "jellyfin.home:80" = "localhost:${jellyfin}";
+      withRedirects {
+        # to claim the wildcard cert
+        "*.home.krh.me".extraConfig = "abort";
+
+        # few on the internet
         "jf.krh.me" = "localhost:${jellyfin}";
-        "koito.home:80" = "localhost:${koito}";
-        "lidarr.home:80" = "localhost:${lidarr}";
-        "nix.home:80" = "localhost:${harmonia}";
         "npd.krh.me" = "localhost:${npd}";
-        "prom.home:80" = "localhost:${prom}";
-        "prowlarr.home:80" = "localhost:${prowlarr}";
-        "radarr.home:80" = "localhost:${radarr}";
         "rr.krh.me" = "localhost:${seerr}";
-        "scrobbler.home:80" = "localhost:${multiscrobbler}";
-        "seerr.home:80" = "localhost:${seerr}";
-        "sonarr.home:80" = "localhost:${sonarr}";
-        "store.home:80" = "nas.home:${synologyDSM}";
-        "torrent.home:80".handlers = [
+
+        # mostly not tho
+        alerts = "localhost:${alertmanager}";
+        grafana = "localhost:${grafana}";
+        img = "localhost:${immich}";
+        jellyfin = "localhost:${jellyfin}";
+        koito = "localhost:${koito}";
+        lidarr = "localhost:${lidarr}";
+        nix = "localhost:${harmonia}";
+        prom = "localhost:${prom}";
+        prowlarr = "localhost:${prowlarr}";
+        radarr = "localhost:${radarr}";
+        scrobbler = "localhost:${multiscrobbler}";
+        seerr = "localhost:${seerr}";
+        sonarr = "localhost:${sonarr}";
+        store = "nas.home:${synologyDSM}";
+        torrent.handlers = [
           {
             route = "/_hooks/*";
             upstream = "localhost:${filebotd}";
