@@ -13,6 +13,7 @@
 #   win:        .15
 #   armspan:    .16
 #   mini:       .20
+#   prot:       .30
 #
 # mobile:
 #   pd:         .50
@@ -221,6 +222,13 @@ rec {
       ssh = false;
     };
 
+    win-wifi = {
+      id = 85;
+      duid = "00010001282008632cf05ddb8d13";
+      macs.wifi = "14:cc:20:23:ea:6c";
+      ssh = false;
+    };
+
     armspan = {
       id = 16;
       duid = "00030001c6d386c13de0";
@@ -236,10 +244,10 @@ rec {
       ssh.port = 22;
     };
 
-    win-wifi = {
-      id = 85;
-      duid = "00010001282008632cf05ddb8d13";
-      macs.wifi = "14:cc:20:23:ea:6c";
+    prot = {
+      id = 30;
+      duid = "00030001363905df7ff8";
+      macs.wifi = "36:39:05:df:7f:f8"; # private, but fixed
       ssh = false;
     };
 
