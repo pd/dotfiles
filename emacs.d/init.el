@@ -557,6 +557,9 @@ targets."
   (advice-add 'nix-repl :around #'pd/nix-repl-from-project-root))
 
 (use-package rego-mode
+  :custom
+  (rego-format-at-save nil)
+  :fmt (:program (executable-find "opa") :args ("fmt"))
   :hook (rego-mode . pd/use-tabs))
 
 (use-package rust-ts-mode
