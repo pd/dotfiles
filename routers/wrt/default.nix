@@ -12,6 +12,13 @@ uci.mkRouter "wrt" ./secrets.json.age {
     "ubootenv"
   ];
 
+  packages = dmerge.append [
+    "ddns-scripts-digitalocean"
+    "iwinfo"
+    "luci-app-ddns"
+    "luci-app-upnp"
+  ];
+
   uci.settings = {
     dhcp = import ./uci.dhcp.nix { inherit lib pd; };
     ddns = import ./uci.ddns.nix { inherit lib; };

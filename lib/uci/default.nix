@@ -242,12 +242,25 @@ with lib;
       packages = [
         "acme-acmesh"
         "acme-acmesh-dnsapi"
+        "coreutils-stty"
+        "drill"
+        "iperf3"
+        "luci"
+        "luci-app-usteer"
+        "luci-ssl"
+        "owut"
+        "prometheus-node-exporter-lua-netstat"
+        "prometheus-node-exporter-lua-openwrt"
+        "prometheus-node-exporter-lua-wifi"
+        "prometheus-node-exporter-lua-wifi_stations"
+        "tcpdump"
+        "wpad"
+        "zsh"
       ];
 
       etc."sysupgrade.conf".text = ''
         ## This file contains files and directories that should
         ## be preserved during an upgrade.
-        /etc/apk/world.dewclaw
         /www/index.redirect
       '';
 
