@@ -329,6 +329,7 @@ targets."
   (evil-collection-binding-overrides
    '((repl-submit  :state (insert normal))
      (repl-newline :enabled nil)))
+  (evil-collection-magit-use-z-for-folds t)
   :config
   (evil-collection-init))
 
