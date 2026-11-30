@@ -5,6 +5,7 @@
     ../../modules/nameserver
     ./prometheus
     ./arr.nix
+    ./budget.nix
     ./grafana.nix
     ./harmonia.nix
     ./httpd.nix

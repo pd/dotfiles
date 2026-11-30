@@ -172,6 +172,7 @@ rec {
       wg.publicKey = "sZql5WlnNt45LuiQUjow0y+Hc9LdWW7nnSUjOMHSsgw=";
       cnames = [
         "alerts"
+        "budget"
         "grafana"
         "img"
         "jellyfin"

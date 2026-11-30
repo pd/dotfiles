@@ -10,6 +10,7 @@
     reverseProxies =
       let
         ports = lib.mapAttrs (_: toString) {
+          actual = config.services.actual.settings.port;
           alertmanager = config.services.prometheus.alertmanager.port;
           filebotd = 12345;
           grafana = config.services.grafana.settings.server.http_port;
@@ -53,6 +54,7 @@
 
         # mostly not tho
         alerts = "localhost:${alertmanager}";
+        budget = "localhost:${actual}";
         grafana = "localhost:${grafana}";
         img = "localhost:${immich}";
         jellyfin = "localhost:${jellyfin}";
