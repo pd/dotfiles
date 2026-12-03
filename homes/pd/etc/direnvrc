@@ -9,7 +9,7 @@ use_sops() {
 
 use_age() {
   local path="${1:-$PWD/.envrc.age}"
-  eval "$(age -d -i "$HOME/.ssh/id_ed25519" "$path" | direnv dotenv bash /dev/stdin)"
+  eval "$(age -d -i "$HOME/.config/age/key" "$path" | direnv dotenv bash /dev/stdin)"
   watch_file "$path"
 }
 
