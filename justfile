@@ -196,5 +196,11 @@ fix:
     fd -e nix -X nixfmt
 
 [group('dev')]
-rekey:
-    agenix --rekey
+rekey *files:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    ids=(--identity ~/.config/age/key --identity ~/.ssh/id_ed25519)
+    [[ -z "{{files}}" ]] && exec agenix --rekey "${ids[@]}"
+    for f in {{files}}; do
+      EDITOR=: agenix --edit "$f" "${ids[@]}"
+    done

@@ -22,9 +22,9 @@ let
   forHome = home: secrets: rules "homes" home pq secrets;
 in
 {
-  ".envrc.age".publicKeys = me;
-  "routers/wrt/secrets.json.age".publicKeys = me;
-  "routers/rpt/secrets.json.age".publicKeys = me;
+  ".envrc.age".publicKeys = pq;
+  "routers/wrt/secrets.json.age".publicKeys = pq;
+  "routers/rpt/secrets.json.age".publicKeys = pq;
 }
 // (forHost "armspan" [
   "wireguard-private-key"
