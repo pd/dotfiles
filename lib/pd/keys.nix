@@ -1,7 +1,5 @@
 let
-  # TODO: prolly oughta trim but don't want to pass in lib,
-  # and too lazy to look up a way to do it solely with builtins
-  readKey = builtins.readFile;
+  readKey = f: builtins.replaceStrings [ "\n" ] [ "" ] (builtins.readFile f);
 in
 rec {
   workstations = {
