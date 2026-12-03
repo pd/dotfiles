@@ -42,4 +42,9 @@ rec {
   nas.host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPCr0As2pRGeusU+VocQD8dsY8NMKze6O9Ox9TOjHMfC";
   rpt.host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHXZ2e71rIHuRQfUSf7JfjNkpo1846fGQXzg6VdbiCUf";
   wrt.host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICRtsDNp+fMVKf3lBPBOO0XyFDoARVJuHAtz0rkba164";
+
+  yubis = {
+    ring = readKey ./keys/age/yubiring.pub;
+    cab = readKey ./keys/age/yubicab.pub;
+  };
 }

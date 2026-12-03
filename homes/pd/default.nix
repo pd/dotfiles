@@ -30,8 +30,8 @@
   home.packages =
     with pkgs;
     [
-      age
-      age-plugin-yubikey
+      pd.age
+      pd.age-plugin-yubikey
       btop
       cfssl
       file

@@ -146,6 +146,9 @@
           unstable,
           ...
         }:
+        let
+          pd = inputs.self.packages.${system};
+        in
         {
           default = pkgs.mkShell {
             buildInputs = [
@@ -159,7 +162,12 @@
               pkgs.opentofu
 
               # secrets
-              inputs.agenix.packages.${system}.agenix
+              # TODO: drop overrides post age 1.4, age-plugin-key 0.6
+              ((inputs.agenix.packages.${system}.agenix.override { inherit (pd) age; }).overrideAttrs {
+                doInstallCheck = false;
+              })
+              pd.age
+              pd.age-plugin-yubikey
 
               # dev
               pkgs.go

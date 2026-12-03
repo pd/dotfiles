@@ -3,6 +3,8 @@ let
   me = [
     keys.desk.pd.age
     keys.armspan.pd.age
+    keys.yubis.ring
+    keys.yubis.cab
   ];
 
   rules =

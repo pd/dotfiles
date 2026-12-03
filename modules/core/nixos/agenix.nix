@@ -20,7 +20,7 @@
   config =
     let
       key = "/etc/age/key";
-      age-keygen = lib.getExe' pkgs.age "age-keygen";
+      age-keygen = lib.getExe' pkgs.pd.age "age-keygen";
     in
     {
       system.activationScripts = {
@@ -35,6 +35,7 @@
         };
       };
 
+      age.ageBin = lib.getExe pkgs.pd.age;
       age.identityPaths = [ key ];
     };
 }

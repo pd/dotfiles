@@ -6,7 +6,7 @@
 }:
 let
   key = "${config.xdg.configHome}/age/key";
-  age-keygen = lib.getExe' pkgs.age "age-keygen";
+  age-keygen = lib.getExe' pkgs.pd.age "age-keygen";
 in
 {
   home.activation.ageKey = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -16,5 +16,6 @@ in
     fi
   '';
 
+  age.package = pkgs.pd.age;
   age.identityPaths = [ key ];
 }
