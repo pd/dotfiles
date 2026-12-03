@@ -1,7 +1,6 @@
 let
   keys = import ./lib/pd/keys.nix;
-  me = keys.armspan.pd.ssh ++ keys.desk.pd.ssh ++ builtins.attrValues keys.yubis;
-  pq = [
+  me = [
     keys.desk.pd.age
     keys.armspan.pd.age
   ];
@@ -15,16 +14,13 @@ let
       }) secrets
     );
 
-  recipients =
-    host: if keys.${host} ? age then pq ++ [ keys.${host}.age ] else me ++ [ keys.${host}.host ];
-
-  forHost = host: secrets: rules "hosts" host (recipients host) secrets;
-  forHome = home: secrets: rules "homes" home pq secrets;
+  forHost = host: secrets: rules "hosts" host (me ++ [ keys.${host}.age ]) secrets;
+  forHome = home: secrets: rules "homes" home me secrets;
 in
 {
-  ".envrc.age".publicKeys = pq;
-  "routers/wrt/secrets.json.age".publicKeys = pq;
-  "routers/rpt/secrets.json.age".publicKeys = pq;
+  ".envrc.age".publicKeys = me;
+  "routers/wrt/secrets.json.age".publicKeys = me;
+  "routers/rpt/secrets.json.age".publicKeys = me;
 }
 // (forHost "armspan" [
   "wireguard-private-key"
