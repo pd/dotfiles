@@ -1,3 +1,8 @@
+let
+  # TODO: prolly oughta trim but don't want to pass in lib,
+  # and too lazy to look up a way to do it solely with builtins
+  readKey = builtins.readFile;
+in
 rec {
   workstations = {
     ssh = desk.pd.ssh ++ armspan.pd.ssh;
@@ -5,11 +10,14 @@ rec {
 
   armspan = {
     host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJH4jY022cUJqrgkhW1lnjbPaF6eqfizeKC9XJgzmWDz";
+    pd.age = readKey ./keys/age/pd.armspan.pub;
     pd.ssh = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBLvrXCgikdSPUKxIoYJjiWFAWHW7AAmLZa9WuIXQ4Ub" ];
   };
 
   desk = {
+    age = readKey ./keys/age/desk.pub;
     host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILcEEOBXFz8ou90PBcjGHCTFk7IId7f1yWos4wcMOw4O";
+    pd.age = readKey ./keys/age/pd.desk.pub;
     pd.ssh = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFWXGORnABVvcG3aIp/l0Y0mK6puJHZndPkd+XeoyV5i" ];
   };
 

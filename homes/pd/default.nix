@@ -5,6 +5,7 @@
 }:
 {
   imports = [
+    ./agenix.nix
     ./emacs.nix
     ./files.nix
     ./firefox.nix

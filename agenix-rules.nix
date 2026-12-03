@@ -1,6 +1,10 @@
 let
   keys = import ./lib/pd/keys.nix;
   me = keys.armspan.pd.ssh ++ keys.desk.pd.ssh ++ builtins.attrValues keys.yubis;
+  pq = [
+    keys.desk.pd.age
+    keys.armspan.pd.age
+  ];
 
   rules =
     kind: dir: keys: secrets:
@@ -11,8 +15,11 @@ let
       }) secrets
     );
 
-  forHost = host: secrets: rules "hosts" host (me ++ [ keys.${host}.host ]) secrets;
-  forHome = home: secrets: rules "homes" home me secrets;
+  recipients =
+    host: if keys.${host} ? age then pq ++ [ keys.${host}.age ] else me ++ [ keys.${host}.host ];
+
+  forHost = host: secrets: rules "hosts" host (recipients host) secrets;
+  forHome = home: secrets: rules "homes" home pq secrets;
 in
 {
   ".envrc.age".publicKeys = me;
