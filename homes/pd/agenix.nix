@@ -16,8 +16,5 @@ in
     fi
   '';
 
-  age.identityPaths = [
-    key
-    "${config.home.homeDirectory}/.ssh/id_ed25519"
-  ];
+  age.identityPaths = [ key ];
 }

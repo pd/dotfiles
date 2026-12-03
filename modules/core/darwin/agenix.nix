@@ -11,8 +11,5 @@ in
     fi
   '';
 
-  age.identityPaths = [
-    key
-    "/etc/ssh/ssh_host_ed25519_key"
-  ];
+  age.identityPaths = [ key ];
 }
