@@ -169,7 +169,7 @@ rec {
       id = 12;
       duid = "00020000ab11c0d46c058a8aa1e2";
       macs.eth = "1c:69:7a:a2:40:de";
-      wg.publicKey = "sZql5WlnNt45LuiQUjow0y+Hc9LdWW7nnSUjOMHSsgw=";
+      wg.publicKey = "6XlXtEWHKGLySPIPQfvUZK2PWl1Ebdny/4Nrr+K3PAY=";
       cnames = [
         "alerts"
         "budget"
@@ -201,7 +201,7 @@ rec {
       id = 13;
       duid = "00020000ab117bab113ac86ee6d1";
       macs.eth = "d8:3a:dd:70:a7:f5";
-      wg.publicKey = "xDPPIIjA72BrCFC+5eqJn7IiC0xeI6Dof38Inj+tXwg=";
+      wg.publicKey = "gxwex2QnzByE6+T3h+11D5czdJ2AD6N0M9JVCoYC5iM=";
       cnames = [
         "ns"
         "ns1"
@@ -235,7 +235,7 @@ rec {
       duid = "00030001c6d386c13de0";
       macs.wifi = "c6:d3:86:c1:3d:e0";
       ssh.port = 22;
-      wg.publicKey = "6dbFtf4/jeF7/H4UDEnxkFbTSmsaXs43msfJ6YcydTk=";
+      wg.publicKey = "RIjs/78yl/bH+psjWl+CPJw3+r1l2Nu37YqpiQOt+kk=";
     };
 
     mini = {
@@ -256,7 +256,7 @@ rec {
       id = 50;
       macs.wifi = "d4:3a:2c:55:0a:dd";
       ssh = false;
-      wg.publicKey = "YeemrKq8W+3LwT0Z4nqgivC/zGTKZdwQHL0d+W3lNTc=";
+      wg.publicKey = "AZAZ8/p3gO+xiQscHz4p1neYxSUJ7xAq6+wd9kXwwhk=";
     };
 
     erphone = {
@@ -306,7 +306,7 @@ rec {
       id = 110;
       lan = false;
       ssh.hostname = "donix.krh.me";
-      wg.publicKey = "WZgf+DC6SBQeatqOgpC2j6tvIu5VxKi/WgdbIU/m7wg=";
+      wg.publicKey = "kZOU5/Gmj077hLWsDTWOVRBpgY/dxaZ4NxlHv/naxDw=";
       cnames = [ "gatus" ];
     };
   };
