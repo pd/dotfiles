@@ -575,18 +575,27 @@ targets."
   :config
   (global-sops-mode +1))
 
-;; wip moving to agenix
 (use-package agenix
   :demand t
+  :custom
+  (agenix-key-files '("~/.config/age/key"))
   :config
-  ; agenix.el has secrets.nix hardcoded still
+  ;; agenix.el has secrets.nix hardcoded still
   (defun pd/agenix-rules-dir (pathname)
     (locate-dominating-file pathname "agenix-rules.nix"))
   (advice-add 'agenix-secrets-base-dir :override #'pd/agenix-rules-dir)
   (advice-add 'agenix-locate-secrets-nix :override
               (lambda (pathname)
                 (when-let* ((dir (pd/agenix-rules-dir pathname)))
-                  (expand-file-name "agenix-rules.nix" dir)))))
+                  (expand-file-name "agenix-rules.nix" dir))))
+
+  ;; agenix.el doesn't grok age key files (yet)
+  (advice-add 'agenix--identity-protected-p :around
+              (lambda (orig path)
+                (unless (with-temp-buffer
+                          (insert-file-contents path)
+                          (re-search-forward "^AGE-SECRET-KEY-" nil t))
+                  (funcall orig path)))))
 
 (use-package terraform-mode
   :custom

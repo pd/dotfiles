@@ -5,6 +5,7 @@
 }:
 {
   imports = [
+    ./agenix.nix
     ./emacs.nix
     ./files.nix
     ./firefox.nix
@@ -29,14 +30,16 @@
   home.packages =
     with pkgs;
     [
-      age
-      age-plugin-yubikey
+      pd.age
+      pd.age-plugin-yubikey
       btop
       cfssl
       file
+      genpass
       graphviz
       htop
       ipcalc
+      ntfy-sh
       pwgen
       ssh-to-age
       unzip
@@ -44,13 +47,11 @@
       yubikey-manager
     ]
     ++ (with unstable; [
-      bitwarden-cli
       just
       mise
       nil
       nixfmt
       postgresql
-      usage
     ]);
 
   nix.gc = {

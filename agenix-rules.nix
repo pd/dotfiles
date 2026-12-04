@@ -1,6 +1,11 @@
 let
   keys = import ./lib/pd/keys.nix;
-  me = keys.armspan.pd.ssh ++ keys.desk.pd.ssh ++ builtins.attrValues keys.yubis;
+  me = [
+    keys.desk.pd.age
+    keys.armspan.pd.age
+    keys.yubis.ring
+    keys.yubis.cab
+  ];
 
   rules =
     kind: dir: keys: secrets:
@@ -11,7 +16,7 @@ let
       }) secrets
     );
 
-  forHost = host: secrets: rules "hosts" host (me ++ [ keys.${host}.host ]) secrets;
+  forHost = host: secrets: rules "hosts" host (me ++ [ keys.${host}.age ]) secrets;
   forHome = home: secrets: rules "homes" home me secrets;
 in
 {

@@ -33,8 +33,8 @@ in
       enable-signup = false;
       auth-default-access = "deny-all";
       auth-users = [
-        "pub:$2a$10$jEnModHnG73iwB72BjIdUO3GIbu5N7rO5BZW.Oh8AwdBdQvwq9llC:user"
-        "sub:$2a$10$mrRi18t/z9eGAGhZB5SJTea3frlkVbBPtlVo17W9Jg7CiPIk8C3oK:user"
+        "pub:$2a$10$sPS2JlFkGJ2R5yTqL0qvYuwREXFyumiYdeOxDzsrGv9bg9N2sbDwC:user"
+        "sub:$2a$10$1t7Bf.4mmCj0Ht5wgz9pXeuTpC9iTKHAXItFW37weT68HdjpGrjSy:user"
       ];
       auth-access = [
         "pub:*:wo"

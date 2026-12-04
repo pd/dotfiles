@@ -2,6 +2,7 @@
 {
   imports = [
     ../.
+    ./agenix.nix
     ./homebrew.nix
     ./ula.nix
   ];

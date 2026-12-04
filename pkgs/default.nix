@@ -7,6 +7,9 @@
   ...
 }:
 {
+  age = pkgs.callPackage ./age.nix { };
+  age-plugin-yubikey = pkgs.callPackage ./age-plugin-yubikey.nix { };
+
   dns-blocklist = pkgs.callPackage ./dns-blocklist.nix {
     inherit stevenblack-blocklist hagezi-lgwebos hagezi-pro-plus;
   };
