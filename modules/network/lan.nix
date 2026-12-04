@@ -67,13 +67,10 @@ in
       };
     })
 
+    # gotta bootstrap the interface manually:
+    #   iwctl station <interface> connect <ssid>
+    #   iwctl station wlan0 connect bazqux
     (mkIf (cfg.enable && cfg.wifi.interface != null) {
-      age.secrets.wifi = {
-        mode = "0440";
-        owner = "root";
-        group = "wheel";
-      };
-
       systemd.network.networks."20-wifi" = {
         matchConfig.Name = cfg.wifi.interface;
         networkConfig = {
