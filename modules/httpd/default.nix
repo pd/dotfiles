@@ -161,7 +161,7 @@ in
           if cfg.acmeDNS.enable then
             cfg.package.withPlugins {
               plugins = [ "github.com/caddy-dns/digitalocean@v0.0.0-20250606074528-04bde2867106" ];
-              hash = "sha256-89ql1c2XYEdn6eYscmEVy1epSfQw4MCO6Mr6YdHthTc=";
+              hash = "sha256-c6WJL6CuvcYAN3a6Sro8QWS6X7vcsMe2nFVPvub9qf0=";
             }
           else
             cfg.package;
