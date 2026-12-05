@@ -1,3 +1,3 @@
 [submodule "private"]
 	path = private
-	url = git@github.com:pd/dotfiles.private.git
+	url = ssh://git@github.com/pd/dotfiles.private.git
