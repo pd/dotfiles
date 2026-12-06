@@ -28,9 +28,6 @@ rec {
   pi = {
     age = readKey ./keys/age/pi.pub;
     host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKkt8ZKVXnlhfBG2WhvVotx8mH8T1gq0Wc89UdcnB4Lv";
-    root.ssh = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBnU71ehvOaoITSJPp+dlmmiZ21tZov5d1pWk/gjJPKF"
-    ];
   };
 
   donix = {

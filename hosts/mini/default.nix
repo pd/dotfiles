@@ -25,20 +25,6 @@
     ];
   };
 
-  nix.linux-builder = {
-    enable = true;
-    ephemeral = true;
-    maxJobs = 8;
-    config.virtualisation = {
-      cores = 8;
-      darwin-builder = {
-        memorySize = 8 * 1024;
-        diskSize = 50 * 1024;
-      };
-    };
-    config.users.users.builder.openssh.authorizedKeys.keys = pd.keys.pi.root.ssh;
-  };
-
   services.prometheus.exporters.node = {
     enable = true;
     # https://github.com/prometheus/node_exporter/issues/2906
