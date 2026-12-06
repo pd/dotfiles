@@ -91,7 +91,7 @@ with lib;
       };
 
       secretsCommand = pkgs.writeShellScript "${hostname}-secrets" ''
-        exec ${pkgs.age}/bin/age -d -i "$HOME/.ssh/id_ed25519" ${secrets}
+        exec ${pkgs.age}/bin/age -d -i "$HOME/.config/age/key" ${secrets}
       '';
       users.root.hashedPasswordSecret = "root_password";
       etc."dropbear/authorized_keys".text = concatStringsSep "\n" authorized-keys;
