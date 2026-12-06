@@ -1,7 +1,7 @@
 {
   config,
-  lib,
   hostname,
+  lib,
   pd,
   pkgs,
   ...
@@ -20,6 +20,12 @@ let
   hasHostKey = _: keys: keys ? host;
   toKnownHost = _: { hostNames, publicKey }: "${lib.concatStringsSep "," hostNames} ${publicKey}\n";
 
+  ssh-add = lib.getExe' config.services.ssh-agent.package "ssh-add";
+  ykcs11 = "${pkgs.yubico-piv-tool}/lib/libykcs11${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
+  reyk = pkgs.writeShellScriptBin "reyk" ''
+    ${ssh-add} -e ${ykcs11} 2>/dev/null
+    exec ${ssh-add} -s ${ykcs11}
+  '';
 in
 {
   options = {
@@ -56,10 +62,6 @@ in
         };
       };
 
-    home.file.".ssh/known_hosts.d/home".text = lib.concatStrings (
-      lib.mapAttrsToList toKnownHost config.ssh.knownHosts
-    );
-
     programs.ssh = {
       enable = true;
       package = pkgs.openssh;
@@ -67,6 +69,8 @@ in
 
       extraConfig = ''
         IdentitiesOnly yes
+        IdentityFile ~/.ssh/id_piv_yubicab.pub
+        IdentityFile ~/.ssh/id_piv_yubiring.pub
         IdentityFile ~/.ssh/id_ed25519
       '';
 
@@ -88,6 +92,23 @@ in
         };
       }
       // (lib.mapAttrs hostBlock others);
+    };
+
+    services.ssh-agent = {
+      enable = true;
+      pkcs11Whitelist = [ "${pkgs.yubico-piv-tool}/lib/libykcs11.*" ];
+    };
+
+    # refresh pkcs11 after yubikey session goes stale
+    home.packages = [ reyk ];
+
+    home.file = {
+      ".ssh/known_hosts.d/home".text = lib.concatStrings (
+        lib.mapAttrsToList toKnownHost config.ssh.knownHosts
+      );
+
+      ".ssh/id_piv_yubiring.pub".text = pd.keys.yubis.ssh.ring;
+      ".ssh/id_piv_yubicab.pub".text = pd.keys.yubis.ssh.cab;
     };
   };
 }

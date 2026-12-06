@@ -94,7 +94,14 @@ with lib;
         exec ${pkgs.age}/bin/age -d -i "$HOME/.config/age/key" ${secrets}
       '';
       users.root.hashedPasswordSecret = "root_password";
+
       etc."dropbear/authorized_keys".text = concatStringsSep "\n" authorized-keys;
+      etc."ssh/sshd_config.d/${hostname}.conf".text = ''
+        Port 22
+        Port 1222
+        PasswordAuthentication no
+        AuthorizedKeysFile /etc/dropbear/authorized_keys
+      '';
 
       uci.settings = {
         acme = {
@@ -248,6 +255,7 @@ with lib;
         "luci"
         "luci-app-usteer"
         "luci-ssl"
+        "openssh-server"
         "owut"
         "prometheus-node-exporter-lua-netstat"
         "prometheus-node-exporter-lua-openwrt"
@@ -262,6 +270,7 @@ with lib;
         ## This file contains files and directories that should
         ## be preserved during an upgrade.
         /www/index.redirect
+        /etc/ssh
       '';
 
       # overwrite any self-signed cert uhttpd generated
