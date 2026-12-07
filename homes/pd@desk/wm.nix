@@ -184,13 +184,17 @@ in
         in
         {
           format = "{icon} {volume}%";
+          format-muted = "{icon} {volume}%";
           format-icons = {
             default = "󰓃";
-            "bluez_output.80_99_E7_D1_87_04.1" = "";
+            default-muted = "󰓄";
+            "bluez_output.80_99_E7_D1_87_04.1" = "󰋋";
+            "bluez_output.80_99_E7_D1_87_04.1-muted" = "󰟎";
           };
 
           on-click = pavucontrol;
-          on-click-right = toggle-sink;
+          on-click-right = "${pactl} set-sink-mute @DEFAULT_SINK@ toggle";
+          on-click-middle = toggle-sink;
           scroll-step = 2;
         };
 
