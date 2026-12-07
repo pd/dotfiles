@@ -1,4 +1,5 @@
 {
+  pd,
   pkgs,
   ...
 }:
@@ -13,7 +14,10 @@
   ];
 
   networking.hostName = "armspan";
-  users.users.pd.home = /Users/pd;
+  users.users.pd = {
+    home = /Users/pd;
+    openssh.authorizedKeys.keys = pd.keys.workstations.ssh;
+  };
 
   networking.homeULA = {
     enable = true;
@@ -23,10 +27,10 @@
   security.pam.services.sudo_local.touchIdAuth = true;
 
   environment = {
-    systemPackages = with pkgs; [
-      wireguard-go
-      wireguard-tools
-      pd.wake-desk
+    systemPackages = [
+      pkgs.wireguard-go
+      pkgs.wireguard-tools
+      pkgs.pd.wake-desk
     ];
 
     variables = {

@@ -71,7 +71,6 @@ in
         IdentitiesOnly yes
         IdentityFile ~/.ssh/id_piv_yubicab.pub
         IdentityFile ~/.ssh/id_piv_yubiring.pub
-        IdentityFile ~/.ssh/id_ed25519
       '';
 
       settings = {
