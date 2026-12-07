@@ -1,4 +1,10 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pd,
+  pkgs,
+  ...
+}:
 {
   home.packages = [
     pkgs.unstable.git-lfs
@@ -48,6 +54,29 @@
 
       url."git@github.com:".insteadOf = "https://github.com/";
       url."git@github.com:pd/".insteadOf = "pd:";
+
+      # can't set signingKey to >1 key, and i've got multiple yubis i might
+      # sign with. so need a dumb script to find what's currently available
+      # (if anything), and return one of them.
+      gpg.ssh.defaultKeyCommand =
+        let
+          ssh-add = lib.getExe' config.services.ssh-agent.package "ssh-add";
+          yubis = lib.attrValues pd.keys.yubis.ssh;
+          grep = lib.getExe' pkgs.gnugrep "grep";
+          signing-key = pkgs.writeShellScript "git-signing-key" ''
+            agent="$(${ssh-add} -L)" || exit 1
+            for k in ${lib.escapeShellArgs yubis}; do
+              if echo "$agent" | ${grep} -qF -- "$k"; then
+                echo "key::$k"
+                exit 0
+              fi
+            done
+
+            echo "no yubikey signing key available" >&2
+            exit 1
+          '';
+        in
+        "${signing-key}";
     };
 
     ignores = [
@@ -63,7 +92,7 @@
 
     signing = {
       format = "ssh";
-      key = "~/.ssh/id_ed25519.pub";
+      key = null;
       signByDefault = true;
     };
   };
