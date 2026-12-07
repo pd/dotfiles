@@ -1,7 +1,4 @@
-{ pd, pkgs, ... }:
-let
-  mini = pd.net.hosts.mini.ssh;
-in
+{ pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix

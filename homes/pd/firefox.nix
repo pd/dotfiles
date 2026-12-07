@@ -1,4 +1,3 @@
-{ lib, pd, ... }:
 {
   programs.firefox.policies = {
     DisableTelemetry = true;
