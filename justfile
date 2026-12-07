@@ -199,7 +199,7 @@ fix:
 rekey *files:
     #!/usr/bin/env bash
     set -euo pipefail
-    ids=(--identity ~/.config/age/key --identity ~/.ssh/id_ed25519)
+    ids=(--identity ~/.config/age/key)
     [[ -z "{{files}}" ]] && exec agenix --rekey "${ids[@]}"
     for f in {{files}}; do
       EDITOR=: agenix --edit "$f" "${ids[@]}"
