@@ -724,14 +724,17 @@ targets."
     "Abbreviate DIR for a ghostel buffer name without remote I/O.
 Avoids re-using a tramp connection with an active command and causing
 wonky desyncs."
-    (if-let* (((file-remote-p dir))
-              (vec (tramp-dissect-file-name dir))
-              (home (tramp-get-connection-property vec "~"))
-              (local (tramp-file-name-localname vec))
-              ((or (string= local home)
-                   (string-prefix-p (file-name-as-directory home) local))))
-        (tramp-make-tramp-file-name vec (concat "~" (substring local (length home))))
-      (if (file-remote-p dir) dir (abbreviate-file-name dir))))
+    (if (not (file-remote-p dir))
+        (abbreviate-file-name dir)
+      (let* ((vec (tramp-dissect-file-name dir))
+             (home (tramp-get-connection-property vec "~"))
+             (local (tramp-file-name-localname vec)))
+        (concat (tramp-file-name-host vec) ":"
+                (if (and home
+                         (or (string= local home)
+                             (string-prefix-p (file-name-as-directory home) local)))
+                    (concat "~" (substring local (length home)))
+                  local)))))
 
   (defun pd/ghostel-buffer-name (title)
     (or (ghostel-buffer-name-by-title title)
@@ -766,6 +769,7 @@ wonky desyncs."
   (ghostel-kill-buffer-on-exit nil)
   (ghostel-module-auto-install nil)
   (ghostel-ssh-install-terminfo nil)
+  (ghostel-tramp-default-method "ssh")
   (ghostel-tramp-shells
    '(("ssh" login-shell "zsh")
      ("docker" "/bin/sh")))
