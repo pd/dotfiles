@@ -107,6 +107,9 @@
           ns-use-native-fullscreen nil
           dired-use-ls-dired       nil)
 
+  ;; daemon via launchd gets the built in agent, i need home-manager's
+  (setenv "SSH_AUTH_SOCK" (expand-file-name "ssh-agent" (getenv "TMPDIR")))
+
   (add-to-list 'default-frame-alist '(font . "FiraCode Nerd Font"))
   (add-to-list 'default-frame-alist '(ns-appearance . dark))
   (add-to-list 'default-frame-alist '(ns-transparent-titlebar . nil))
