@@ -97,7 +97,6 @@ with lib;
 
       etc."dropbear/authorized_keys".text = concatStringsSep "\n" authorized-keys;
       etc."ssh/sshd_config.d/${hostname}.conf".text = ''
-        Port 22
         Port 1222
         PasswordAuthentication no
         AuthorizedKeysFile /etc/dropbear/authorized_keys
