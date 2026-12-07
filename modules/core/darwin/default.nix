@@ -7,6 +7,7 @@
     ./ula.nix
   ];
 
+  environment.shells = [ pkgs.zsh ];
   environment.systemPackages = [ pkgs.ghostty-bin.terminfo ];
 
   security.sudo.extraConfig = ''
