@@ -26,7 +26,7 @@
       pavucontrol # audio
       pinta # remedial image editing
       screen
-      zeal
+      tigervnc # `vncviewer mini.home`. ugly but works.
       zoom-us
     ]
     ++ (with unstable; [
