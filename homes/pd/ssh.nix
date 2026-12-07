@@ -15,7 +15,8 @@ let
       Port = host.ssh.port;
       HostKeyAlias = lib.removeSuffix "-wifi" name;
     }
-    // lib.optionalAttrs (host.ssh ? user) { User = host.ssh.user; };
+    // lib.optionalAttrs (host.ssh ? user) { User = host.ssh.user; }
+    // lib.optionalAttrs (host.ssh ? kex) { KexAlgorithms = host.ssh.kex; };
 
   hasHostKey = _: keys: keys ? host;
   toKnownHost = _: { hostNames, publicKey }: "${lib.concatStringsSep "," hostNames} ${publicKey}\n";
@@ -75,6 +76,7 @@ in
 
       settings = {
         "*" = {
+          KexAlgorithms = "mlkem768x25519-sha256,sntrup761x25519-sha512";
           ForwardAgent = false;
           AddKeysToAgent = "no";
           Compression = false;

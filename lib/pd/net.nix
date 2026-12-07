@@ -288,6 +288,9 @@ rec {
       # matter what I do, and if I instead assign it manually nothing
       # is routable.
       v6 = false;
+
+      # DSM has ancient openssh with no PQ KEX
+      ssh.kex = "ecdh-sha2-nistp384";
     };
 
     tv = {
