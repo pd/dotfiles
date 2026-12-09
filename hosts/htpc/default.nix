@@ -11,6 +11,7 @@
     ./httpd.nix
     ./immich.nix
     ./jellyfin.nix
+    ./knot.nix
     ./nas.nix
     ./psql.nix
     ./restic.nix

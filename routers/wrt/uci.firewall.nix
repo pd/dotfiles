@@ -4,6 +4,8 @@
   ...
 }:
 let
+  inherit (pd.net) lan;
+
   forwardRule =
     name:
     {
@@ -43,11 +45,26 @@ let
       dest_ip = ip;
       dest_port = port;
     };
+
+  hostSuffix6 = host: "::${toString lan.hosts.${host}.id}/-64";
 in
 {
   rule = dmerge.append [
+    (forwardRule "www6" {
+      proto = [ "tcp" ];
+      ip = hostSuffix6 "htpc";
+      port = 443;
+    })
+
+    (forwardRule "knot-ssh6" {
+      proto = [ "tcp" ];
+      ip = hostSuffix6 "htpc";
+      port = 22;
+    })
+
     (forwardRule "wg6" {
-      proto = "udp";
+      proto = [ "udp" ];
+      ip = hostSuffix6 "pi";
       port = 51930;
     })
   ];
@@ -55,18 +72,24 @@ in
   redirect = [
     (dnat "www" {
       proto = [ "tcp" ];
-      ip = pd.net.lan.ipv4.htpc;
+      ip = lan.ipv4.htpc;
       port = 443;
     })
 
+    (dnat "knot-ssh" {
+      proto = [ "tcp" ];
+      ip = lan.ipv4.htpc;
+      port = 22;
+    })
+
     (dnat "qbittorrent" {
-      ip = pd.net.lan.ipv4.htpc;
+      ip = lan.ipv4.htpc;
       port = 51000;
     })
 
     (dnat "wg" {
       proto = [ "udp" ];
-      ip = pd.net.lan.ipv4.pi;
+      ip = lan.ipv4.pi;
       port = 51930;
     })
   ];

@@ -3,8 +3,8 @@ let
   me = [
     keys.desk.pd.age
     keys.armspan.pd.age
-    keys.yubis.ring
-    keys.yubis.cab
+    keys.yubis.age.ring
+    keys.yubis.age.cab
   ];
 
   rules =
@@ -46,6 +46,7 @@ in
   "gatus-heartbeat.env"
   "harmonia-key"
   "immich.env"
+  "knot.env"
   "koito.env"
   "multiscrobbler.env"
   "npd.env"

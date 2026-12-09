@@ -91,6 +91,7 @@
 
       nixosConfigurations.htpc = mkNixos "htpc" [
         inputs.quadlet-nix.nixosModules.quadlet
+        inputs.tangled.nixosModules.knot-rs
       ];
 
       darwinConfigurations.armspan = mkDarwin "armspan" [
@@ -225,6 +226,11 @@
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    tangled = {
+      url = "git+https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
+      inputs.flake-compat.follows = "";
     };
 
     nix-darwin = {

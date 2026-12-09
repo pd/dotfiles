@@ -6,15 +6,16 @@ let
       id = 1758420910;
     };
 
-    home4 = {
-      subdomain = "home4";
-      id = 1759037261;
-    };
-
     home_aaaa = {
       subdomain = "home";
       ipv = 6;
       id = 1758421054;
+      script = "/usr/lib/ddns/ddns-htpc.sh";
+    };
+
+    home4 = {
+      subdomain = "home4";
+      id = 1759037261;
     };
 
     home6 = {
@@ -32,7 +33,7 @@ let
       subdomain = "wg";
       ipv = 6;
       id = 1759484529;
-      script = "/usr/lib/ddns/update_wg_pi.sh";
+      script = "/usr/lib/ddns/ddns-pi.sh";
     };
   };
 

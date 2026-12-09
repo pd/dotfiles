@@ -17,6 +17,7 @@
           harmonia = 5000;
           immich = config.services.immich.port;
           jellyfin = 8096;
+          knot = 5555;
           koito = 4110;
           lidarr = config.services.lidarr.settings.server.port;
           multiscrobbler = 9078;
@@ -51,6 +52,7 @@
         "jf.krh.me" = "localhost:${jellyfin}";
         "npd.krh.me" = "localhost:${npd}";
         "rr.krh.me" = "localhost:${seerr}";
+        "knot.krh.me" = "localhost:${knot}";
 
         # mostly not tho
         alerts = "localhost:${alertmanager}";

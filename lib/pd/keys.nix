@@ -24,6 +24,7 @@ rec {
   htpc = {
     age = readKey ./keys/age/htpc.pub;
     host = readKey ./keys/ssh/host/htpc.mldsa44-ed25519.pub;
+    knot = readKey ./keys/ssh/host/htpc-knot.mldsa44-ed25519.pub;
   };
 
   pi = {

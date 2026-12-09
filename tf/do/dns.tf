@@ -29,6 +29,7 @@ locals {
       { type = "MX", name = "@", value = "alt4.aspmx.l.google.com.", priority = 10 },
 
       { type = "CNAME", name = "jf", value = "home.krh.me." },
+      { type = "CNAME", name = "knot", value = "home.krh.me." },
       { type = "CNAME", name = "npd", value = "home.krh.me." },
       { type = "CNAME", name = "rr", value = "home.krh.me." },
 

@@ -31,16 +31,18 @@ uci.mkRouter "wrt" ./secrets.json.age {
   # TODO: should not be touching deploySteps
   deploySteps.ddns =
     let
-      path = "/usr/lib/ddns/update_wg_pi.sh";
+      scripts = [
+        ./ddns-pi.sh
+        ./ddns-htpc.sh
+      ];
+      path = p: "/usr/lib/ddns/${builtins.baseNameOf p}";
     in
     {
       priority = 100;
-      copy = ''
-        scp ${./update_wg_pi.sh} device:${path}
-      '';
-      apply = ''
-        chown root:root ${path}
-        chmod 544 ${path}
-      '';
+      copy = lib.concatMapStrings (s: "scp ${s} device:${path s}\n") scripts;
+      apply = lib.concatMapStrings (s: ''
+        chown root:root ${path s}
+        chmod 544 ${path s}
+      '') scripts;
     };
 }
