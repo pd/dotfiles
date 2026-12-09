@@ -31,6 +31,8 @@ locals {
       { type = "CNAME", name = "jf", value = "home.krh.me." },
       { type = "CNAME", name = "npd", value = "home.krh.me." },
       { type = "CNAME", name = "rr", value = "home.krh.me." },
+
+      { type = "TXT", name = "_atproto.pd", value = "did=did:plc:zlgpmoqcwkk57uzfhzgs22xm" },
     ]
   }
 }
