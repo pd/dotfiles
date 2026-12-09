@@ -32,6 +32,7 @@
     [
       pd.age
       pd.age-plugin-yubikey
+      atproto-goat
       btop
       cfssl
       file
