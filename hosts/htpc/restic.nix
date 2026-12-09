@@ -44,7 +44,7 @@ let
       createWrapper = true;
 
       timerConfig = {
-        OnCalendar = "daily";
+        OnCalendar = "03:00";
         Persistent = true;
         RandomizedDelaySec = "1h";
       };
@@ -62,6 +62,7 @@ in
 {
   age.secrets."restic-immich.env" = { };
   age.secrets."restic-apps.env" = { };
+  age.secrets."restic-knot.env" = { };
   age.secrets."restic-password" = { };
 
   services.restic.backups = {
@@ -95,6 +96,12 @@ in
           sonarr = "/var/lib/sonarr/.config/NzbDrone/sonarr.db";
         };
       };
+    };
+
+    knot = backup {
+      repository = "s3:s3.us-east-005.backblazeb2.com/pdbkupknot";
+      secrets = "restic-knot.env";
+      dirs = [ "/var/lib/knot" ];
     };
   };
 

@@ -56,6 +56,7 @@ in
   "restic-password"
   "restic-immich.env"
   "restic-apps.env"
+  "restic-knot.env"
   "wifi"
   "wireguard-preshared-key"
   "wireguard-private-key"
