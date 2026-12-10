@@ -26,8 +26,12 @@
             inf-ruby jsonnet-mode just-ts-mode magit marginalia
             nerd-icons-completion nerd-icons-corfu nerd-icons-dired
             nerd-icons-ibuffer nix-mode nixfmt no-littering orderless
-            popper rego-mode sops terraform-mode undo-fu vertico vterm
-            whitespace-cleanup-mode yaml-mode zig-ts-mode))
+            popper rego-mode sops swallow-window terraform-mode
+            undo-fu vertico vterm whitespace-cleanup-mode yaml-mode
+            zig-ts-mode))
+ '(package-vc-selected-packages
+   '((swallow-window :url
+                     "https://tangled.org/pd.krh.me/swallow-window.el")))
  '(safe-local-variable-values
    '((flycheck-disabled-checkers emacs-lisp-checkdoc emacs-lisp))))
 (custom-set-faces

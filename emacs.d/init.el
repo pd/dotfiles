@@ -478,6 +478,13 @@ targets."
   :ensure nil
   :diminish)
 
+(use-package swallow-window
+  :vc (:url "https://tangled.org/pd.krh.me/swallow-window.el" :rev :newest)
+  :bind (("<leader>wh" . swallow-window-left)
+         ("<leader>wj" . swallow-window-down)
+         ("<leader>wk" . swallow-window-up)
+         ("<leader>wl" . swallow-window-right)))
+
 (use-package uniquify
   :ensure nil
   :custom
@@ -892,7 +899,8 @@ wonky desyncs."
    ("<leader>xr" . inf-ruby)
 
    ;; other window plz
-   ("<leader>wo" . other-window-prefix)))
+   ("<leader>wo" . other-window-prefix)
+   ("<leader>wu" . winner-undo)))
 
 ;; add private to load-path iff it's available
 (let ((private-emacs (expand-file-name "~/dotfiles/private/emacs.d/")))
