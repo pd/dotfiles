@@ -55,6 +55,7 @@
   services.greetd =
     let
       rivercat = pkgs.writeShellScript "rivercat" ''
+        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
         exec systemd-cat --identifier=river river
       '';
     in
